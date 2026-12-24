@@ -49,11 +49,16 @@ O repositório já inclui `.nojekyll` e o workflow [`.github/workflows/deploy-pa
 
 ## Como adicionar novos jogos
 
-### Opção 1 — Testar direto no navegador (Importar / Exportar JSON)
-1. Clique em **Exportar JSON** para baixar um modelo pronto (`<id>.json`).
-2. Edite os campos (`id`, `title`, `subtitle`, `accent`, `presets`, `benchmark`, `segments`, `tips`, `bosses`, `rules`, `combos`, `sources`).
-3. Clique em **Importar JSON** para validar, salvar localmente no navegador e abrir o jogo na hora.
-4. Jogos importados aparecem com o selo **Custom** e podem ser removidos pelo botão **Remover Custom**.
+### Opção 1 — Testar direto no navegador (Importar JSON / .LSS)
+1. **Importar `.lss` do LiveSplit:** clique em **Importar JSON / .LSS** e selecione um arquivo `.lss`. O site faz a conversão direto no navegador (sem servidor):
+   - Extrai `<GameName>`, `<CategoryName>`, `<AttemptCount>` e `<Offset>`.
+   - Importa todos os `<Segment>` (com suporte a nomes de subsplits do LiveSplit como `-trecho` e `{Grupo}trecho`).
+   - Converte tempos acumulados de `Personal Best` (`RealTime` / `GameTime`) e comparações extras em durações por trecho como **presets** selecionáveis, além de `<BestSegmentTime>` (*Sum of Best*).
+   - Preenche o **Melhor Tempo (PB)** inicial automaticamente quando existir.
+   - Arquivos `.lss` vazios (templates sem tempos) abrem com metas `00:00` editáveis.
+   - Como `.lss` não armazena dicas de rota, chefes ou benchmark, clique em **Exportar JSON** depois se quiser complementar o guia.
+2. **Importar / Exportar JSON:** clique em **Exportar JSON** para baixar um modelo pronto (`<id>.json`), edite os campos (`id`, `title`, `subtitle`, `accent`, `presets`, `benchmark`, `segments`, `tips`, `bosses`, `rules`, `combos`, `sources`) e use **Importar JSON / .LSS** para validar, salvar localmente no navegador e abrir na hora.
+3. Jogos importados aparecem com o selo **Custom** e podem ser removidos pelo botão **Remover Custom**.
 
 ### Opção 2 — Adicionar ao repositório (permanente para todos)
 1. Crie um novo arquivo em `games/<seu-jogo>.json` seguindo o esquema de `games/zelda-totk.json` ou `games/re-requiem.json`.

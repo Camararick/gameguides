@@ -580,7 +580,7 @@
       const detail = isFileProto
         ? 'Você abriu o arquivo via <code>file://</code>. Por segurança, o navegador bloqueia <code>fetch()</code> de arquivos JSON locais. Publique no GitHub Pages ou inicie um servidor local (ex.: <code>python3 -m http.server 8765</code>).'
         : `Não foi possível carregar <code>games/index.json</code> (${escapeHtml(err.message)}).`;
-      showLoadError(`<strong>Erro ao carregar catálogo de jogos:</strong> ${detail} Você ainda pode testar um arquivo usando <strong>Importar JSON</strong>.`);
+      showLoadError(`<strong>Erro ao carregar catálogo de jogos:</strong> ${detail} Você ainda pode testar um arquivo usando <strong>Importar JSON / .LSS</strong>.`);
 
       const customIds = Object.keys(customGames);
       if (customIds.length > 0) {
@@ -617,8 +617,350 @@
     await switchGame(initialId);
   }
 
-  // ---------- IMPORT / EXPORT JSON ----------
-  async function handleImportJsonFile(file) {
+  // ---------- IMPORT / EXPORT JSON & LIVESPLIT (.LSS) ----------
+  function getDirectXmlChild(parent, tagName) {
+    if (!parent || !parent.children) return null;
+    for (let i = 0; i < parent.children.length; i++) {
+      if (parent.children[i].localName === tagName) {
+        return parent.children[i];
+      }
+    }
+    return null;
+  }
+
+  function getDirectXmlChildren(parent, tagName) {
+    const out = [];
+    if (!parent || !parent.children) return out;
+    for (let i = 0; i < parent.children.length; i++) {
+      if (parent.children[i].localName === tagName) {
+        out.push(parent.children[i]);
+      }
+    }
+    return out;
+  }
+
+  function getDirectXmlText(parent, tagName) {
+    const node = getDirectXmlChild(parent, tagName);
+    return node ? (node.textContent || '').trim() : '';
+  }
+
+  function parseLssTimeSpanMs(str, { allowNegative = false } = {}) {
+    if (!str || typeof str !== 'string') return null;
+    const trimmed = str.trim();
+    if (!trimmed) return null;
+    const match = trimmed.match(/^(-)?(?:(\d+)\.)?(\d+):(\d{2}):(\d{2})(?:\.(\d+))?$/);
+    if (!match) return null;
+    const isNeg = Boolean(match[1]);
+    const days = match[2] ? Number(match[2]) : 0;
+    const hours = Number(match[3]);
+    const minutes = Number(match[4]);
+    const seconds = Number(match[5]);
+    const fracMs = match[6] ? Math.round(parseFloat(`0.${match[6]}`) * 1000) : 0;
+    const totalMs = (days * 86400 + hours * 3600 + minutes * 60 + seconds) * 1000 + fracMs;
+    if (!Number.isFinite(totalMs)) return null;
+    const signed = isNeg ? -totalMs : totalMs;
+    if (!allowNegative && signed < 0) return null;
+    return signed;
+  }
+
+  function formatPresetDurationLabel(totalMs) {
+    const totalSec = Math.max(0, Math.round(totalMs / 1000));
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    if (h > 0) return `${h}h${String(m).padStart(2, '0')}m`;
+    if (m > 0) return s > 0 ? `${m}m${String(s).padStart(2, '0')}s` : `${m}m`;
+    return `${s}s`;
+  }
+
+  function slugifyLssId(gameName, categoryName, fileName) {
+    const baseName =
+      [gameName, categoryName].filter(Boolean).join(' ').trim() ||
+      String(fileName || '').replace(/\.(lss|xml)$/i, '').trim() ||
+      'imported';
+    const slug = baseName
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 48)
+      .replace(/-+$/g, '');
+    return `lss-${slug || 'imported'}`;
+  }
+
+  function cumulativeMsToDurationsMs(cumList) {
+    let lastCum = 0;
+    return cumList.map(cum => {
+      if (cum == null || !Number.isFinite(cum)) return 0;
+      const dur = Math.max(0, cum - lastCum);
+      if (cum >= lastCum) {
+        lastCum = cum;
+      }
+      return dur;
+    });
+  }
+
+  function msArrayToMinutes(msList) {
+    return msList.map(ms => Number((Math.max(0, ms || 0) / 60000).toFixed(6)));
+  }
+
+  function durationArraysEqual(a, b) {
+    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) {
+      if (Math.abs(a[i] - b[i]) > 1) return false;
+    }
+    return true;
+  }
+
+  function parseLssToGameConfig(xmlText, fileName = 'splits.lss') {
+    const cleaned = String(xmlText || '').replace(/^\uFEFF/, '').trim();
+    if (!cleaned) {
+      throw new Error('O arquivo .lss está vazio.');
+    }
+
+    const doc = new DOMParser().parseFromString(cleaned, 'application/xml');
+    const parseErr = doc.querySelector('parsererror');
+    if (parseErr) {
+      throw new Error('Arquivo XML/.lss inválido (erro de sintaxe).');
+    }
+
+    const root = doc.documentElement;
+    if (!root || root.localName !== 'Run') {
+      throw new Error('Arquivo não reconhecido como um split do LiveSplit (tag raiz <Run> ausente).');
+    }
+
+    const rawGameName = getDirectXmlText(root, 'GameName');
+    const fallbackName = String(fileName || 'LiveSplit Import').replace(/\.(lss|xml)$/i, '').trim() || 'LiveSplit Import';
+    const gameName = rawGameName || fallbackName;
+    const categoryName = getDirectXmlText(root, 'CategoryName');
+    const attemptCountRaw = getDirectXmlText(root, 'AttemptCount');
+    const attemptCount = /^\d+$/.test(attemptCountRaw) ? Number(attemptCountRaw) : 0;
+    const offsetRaw = getDirectXmlText(root, 'Offset');
+    const offsetMs = parseLssTimeSpanMs(offsetRaw, { allowNegative: true });
+
+    const segmentsNode = getDirectXmlChild(root, 'Segments');
+    const segmentNodes = getDirectXmlChildren(segmentsNode, 'Segment');
+    if (!segmentNodes.length) {
+      throw new Error('O arquivo .lss não contém nenhum trecho em <Segments>.');
+    }
+
+    // Parse raw names, subsplit groups, BestSegmentTime, and SplitTimes per comparison
+    const parsedMeta = segmentNodes.map((segNode, idx) => {
+      const rawName = getDirectXmlText(segNode, 'Name') || `Split ${idx + 1}`;
+      let displayName = rawName;
+      let isSub = false;
+      let groupName = '';
+
+      if (rawName.startsWith('-')) {
+        isSub = true;
+        displayName = rawName.slice(1).trim() || rawName;
+      } else {
+        const grpMatch = rawName.match(/^\{([^}]+)\}(.*)$/);
+        if (grpMatch) {
+          groupName = grpMatch[1].trim();
+          displayName = grpMatch[2].trim() || rawName;
+        }
+      }
+
+      const bestNode = getDirectXmlChild(segNode, 'BestSegmentTime');
+      const bestRealMs = parseLssTimeSpanMs(getDirectXmlText(bestNode, 'RealTime'));
+      const bestGameMs = parseLssTimeSpanMs(getDirectXmlText(bestNode, 'GameTime'));
+
+      const splitTimesNode = getDirectXmlChild(segNode, 'SplitTimes');
+      const compMap = {};
+      getDirectXmlChildren(splitTimesNode, 'SplitTime').forEach(stNode => {
+        const compName = (stNode.getAttribute('name') || '').trim();
+        if (!compName) return;
+        compMap[compName] = {
+          realMs: parseLssTimeSpanMs(getDirectXmlText(stNode, 'RealTime')),
+          gameMs: parseLssTimeSpanMs(getDirectXmlText(stNode, 'GameTime')),
+        };
+      });
+
+      return { displayName, isSub, groupName, bestRealMs, bestGameMs, compMap };
+    });
+
+    // Propagate LiveSplit subsplit {Group} names backwards to preceding "-" segments
+    for (let i = 0; i < parsedMeta.length; i++) {
+      if (parsedMeta[i].groupName) {
+        const grp = parsedMeta[i].groupName;
+        for (let j = i - 1; j >= 0; j--) {
+          if (parsedMeta[j].isSub && !parsedMeta[j].groupName) {
+            parsedMeta[j].groupName = grp;
+          } else {
+            break;
+          }
+        }
+      }
+    }
+
+    // Collect comparison names in order ("Personal Best" first)
+    const compNamesSet = new Set();
+    parsedMeta.forEach(m => {
+      Object.keys(m.compMap).forEach(name => compNamesSet.add(name));
+    });
+    const compNames = Array.from(compNamesSet).sort((a, b) => {
+      if (a === 'Personal Best') return -1;
+      if (b === 'Personal Best') return 1;
+      return a.localeCompare(b);
+    });
+
+    const getComparisonSeries = (name, field) => {
+      const cumList = parsedMeta.map(m => (m.compMap[name] ? m.compMap[name][field] : null));
+      const hasAny = cumList.some(v => v != null && v > 0);
+      if (!hasAny) return null;
+      const durationsMs = cumulativeMsToDurationsMs(cumList);
+      const totalMs = durationsMs.reduce((sum, v) => sum + v, 0);
+      return totalMs > 0 ? { cumList, durationsMs, totalMs } : null;
+    };
+
+    const presets = [];
+    const usedPresetIds = new Set();
+    const makeUniquePresetId = rawId => {
+      const clean = String(rawId || 'preset')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '') || 'preset';
+      let id = clean;
+      let counter = 2;
+      while (usedPresetIds.has(id)) {
+        id = `${clean}_${counter++}`;
+      }
+      usedPresetIds.add(id);
+      return id;
+    };
+
+    let initialPbMs = null;
+    if (compNamesSet.has('Personal Best')) {
+      const pbReal = getComparisonSeries('Personal Best', 'realMs');
+      const pbGame = getComparisonSeries('Personal Best', 'gameMs');
+
+      if (pbReal) {
+        presets.push({
+          id: makeUniquePresetId('pb_rta'),
+          label: `PB (RTA • ${formatPresetDurationLabel(pbReal.totalMs)})`,
+          minutes: msArrayToMinutes(pbReal.durationsMs),
+        });
+      }
+      if (pbGame && (!pbReal || !durationArraysEqual(pbReal.durationsMs, pbGame.durationsMs))) {
+        presets.push({
+          id: makeUniquePresetId('pb_igt'),
+          label: `PB (IGT • ${formatPresetDurationLabel(pbGame.totalMs)})`,
+          minutes: msArrayToMinutes(pbGame.durationsMs),
+        });
+      }
+
+      const lastMeta = parsedMeta[parsedMeta.length - 1];
+      const lastPb = lastMeta && lastMeta.compMap['Personal Best'];
+      if (lastPb) {
+        const candidatePb = lastPb.realMs != null && lastPb.realMs > 0 ? lastPb.realMs : lastPb.gameMs;
+        if (candidatePb != null && candidatePb > 0) {
+          initialPbMs = candidatePb;
+        }
+      }
+    }
+
+    // Best Segments (Sum of Best) — already per-segment durations in LiveSplit
+    const bestRealList = parsedMeta.map(m => (m.bestRealMs != null && m.bestRealMs > 0 ? m.bestRealMs : 0));
+    const bestGameList = parsedMeta.map(m => (m.bestGameMs != null && m.bestGameMs > 0 ? m.bestGameMs : 0));
+    const hasBestReal = bestRealList.some(v => v > 0);
+    const hasBestGame = bestGameList.some(v => v > 0);
+    const bestDurations = hasBestReal ? bestRealList : hasBestGame ? bestGameList : null;
+    if (bestDurations) {
+      const bestTotal = bestDurations.reduce((sum, v) => sum + v, 0);
+      presets.push({
+        id: makeUniquePresetId('best_segments'),
+        label: `Best Segments (${formatPresetDurationLabel(bestTotal)})`,
+        minutes: msArrayToMinutes(bestDurations),
+      });
+    }
+
+    // Up to 2 extra named comparisons (total presets capped at 4)
+    for (const compName of compNames) {
+      if (presets.length >= 4) break;
+      if (compName === 'Personal Best') continue;
+      const series = getComparisonSeries(compName, 'realMs') || getComparisonSeries(compName, 'gameMs');
+      if (!series) continue;
+      presets.push({
+        id: makeUniquePresetId(`cmp_${compName}`),
+        label: `${compName} (${formatPresetDurationLabel(series.totalMs)})`,
+        minutes: msArrayToMinutes(series.durationsMs),
+      });
+    }
+
+    // Fallback for blank .lss templates
+    if (!presets.length) {
+      presets.push({
+        id: 'lss_default',
+        label: 'Metas (.lss)',
+        minutes: Array(parsedMeta.length).fill(0),
+      });
+    }
+
+    const segments = parsedMeta.map((m, idx) => {
+      const noteParts = [];
+      if (m.groupName) noteParts.push(m.groupName);
+      const bestMs = m.bestRealMs != null && m.bestRealMs > 0 ? m.bestRealMs : m.bestGameMs;
+      if (bestMs != null && bestMs > 0) {
+        noteParts.push(`Best: ${formatTimeShort(bestMs, false)}`);
+      }
+      return {
+        id: idx + 1,
+        name: m.displayName,
+        note: noteParts.join(' • '),
+        tipId: `split_${idx + 1}`,
+        badge: null,
+      };
+    });
+
+    const ruleItems = [
+      { label: 'Origem:', text: `Importado do LiveSplit (${fileName}).` },
+    ];
+    if (categoryName) {
+      ruleItems.push({ label: 'Categoria:', text: categoryName });
+    }
+    if (attemptCount > 0) {
+      ruleItems.push({ label: 'Tentativas registradas:', text: String(attemptCount) });
+    }
+    if (offsetMs != null && offsetMs !== 0) {
+      const sign = offsetMs < 0 ? '-' : '+';
+      ruleItems.push({ label: 'Offset do LiveSplit:', text: `${sign}${formatTimeHMS(Math.abs(offsetMs), false)}` });
+    }
+    ruleItems.push({
+      label: 'Dicas e chefes:',
+      text: 'Arquivos .lss não incluem notas de rota, chefes ou benchmark. Use "Exportar JSON" se quiser adicionar esses campos depois.',
+    });
+
+    const gameConfig = {
+      id: slugifyLssId(gameName, categoryName, fileName),
+      title: gameName,
+      shortTitle: categoryName ? `${gameName} (${categoryName})` : gameName,
+      badge: 'LiveSplit .LSS',
+      subtitle: `${categoryName || 'Categoria padrão'} • Importado de .lss`,
+      accent: 'sky',
+      notesPlaceholder: 'Anote observações para a próxima tentativa...',
+      syncIgtLocation: 'Cronômetro / IGT do jogo',
+      syncIgtPlaceholder: 'Ex.: 00:15:30',
+      presets,
+      benchmark: null,
+      segments,
+      tips: [],
+      bosses: [],
+      rules: {
+        title: 'Informações do Arquivo .LSS',
+        items: ruleItems,
+      },
+      combos: null,
+      sources: [],
+    };
+
+    return { gameConfig, initialPbMs };
+  }
+
+  async function handleImportFile(file) {
     if (!file) return;
     let rawText;
     try {
@@ -633,21 +975,38 @@
         });
       }
     } catch (err) {
-      showToast(err.message || 'Erro ao ler o arquivo JSON.', 'error');
+      showToast(err.message || 'Erro ao ler o arquivo.', 'error');
       return;
     }
 
+    const cleaned = rawText.replace(/^\uFEFF/, '');
+    const lowerName = String(file.name || '').toLowerCase();
+    const isLss = lowerName.endsWith('.lss') || lowerName.endsWith('.xml') || cleaned.trimStart().startsWith('<');
+
     let parsed;
-    try {
-      parsed = JSON.parse(rawText);
-    } catch {
-      showToast('Arquivo JSON inválido (erro de sintaxe).', 'error');
-      return;
+    let initialPbMs = null;
+
+    if (isLss) {
+      try {
+        const result = parseLssToGameConfig(cleaned, file.name);
+        parsed = result.gameConfig;
+        initialPbMs = result.initialPbMs;
+      } catch (err) {
+        showToast(err.message || 'Falha ao importar arquivo .lss.', 'error');
+        return;
+      }
+    } else {
+      try {
+        parsed = JSON.parse(cleaned);
+      } catch {
+        showToast('Arquivo JSON inválido (erro de sintaxe).', 'error');
+        return;
+      }
     }
 
     const check = validateGameConfig(parsed);
     if (!check.valid) {
-      showToast(`JSON rejeitado: ${check.error}`, 'error');
+      showToast(`${isLss ? '.LSS' : 'JSON'} rejeitado: ${check.error}`, 'error');
       return;
     }
 
@@ -657,7 +1016,21 @@
     saveCustomGames();
     renderGameSelector();
     await switchGame(parsed.id);
-    showToast(`Jogo "${parsed.title}" importado com sucesso!`, 'success');
+
+    if (isLss && initialPbMs != null && initialPbMs > 0 && state && state.pbMs == null) {
+      state.pbMs = initialPbMs;
+      saveState();
+      renderAll();
+    }
+
+    if (isLss) {
+      showToast(
+        `.LSS importado: "${parsed.title}" (${parsed.segments.length} trechos, ${parsed.presets.length} preset${parsed.presets.length === 1 ? '' : 's'}).`,
+        'success'
+      );
+    } else {
+      showToast(`Jogo "${parsed.title}" importado com sucesso!`, 'success');
+    }
   }
 
   function exportCurrentGameJson() {
@@ -1133,7 +1506,7 @@
     el.toggleAllTipsBtn.textContent = state.expandAllTips ? 'Focar trecho atual' : 'Expandir todas';
 
     if (!tips.length) {
-      el.tipsContainer.innerHTML = '<div class="tip-card"><p class="boss-text">Nenhuma dica cadastrada para este jogo.</p></div>';
+      el.tipsContainer.innerHTML = '<div class="tip-card"><p class="boss-text">Nenhuma dica cadastrada para este jogo. Clique em "Exportar JSON" para adicionar notas de rota, chefes ou regras.</p></div>';
       return;
     }
 
@@ -1421,7 +1794,7 @@
 
   el.importJsonInput.addEventListener('change', () => {
     const file = el.importJsonInput.files && el.importJsonInput.files[0];
-    if (file) handleImportJsonFile(file);
+    if (file) handleImportFile(file);
   });
 
   el.exportJsonBtn.addEventListener('click', exportCurrentGameJson);

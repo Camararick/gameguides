@@ -16,7 +16,7 @@
   <div class="app-container">
 
     <!-- MULTI-GAME SWITCHER BAR -->
-    <nav class="game-switcher-bar" aria-label="Seleção de jogo e arquivos JSON">
+    <nav class="game-switcher-bar" aria-label="Seleção de jogo e arquivos JSON ou LiveSplit (.lss)">
       <div class="game-switcher-left">
         <label for="gameSelect" class="switcher-label">
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -32,12 +32,12 @@
       </div>
 
       <div class="game-switcher-actions">
-        <input id="importJsonInput" type="file" accept=".json,application/json" hidden />
+        <input id="importJsonInput" type="file" accept=".json,.lss,application/json,application/xml,text/xml" hidden />
         <button id="importJsonBtn" type="button" class="btn btn-xs">
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 16V4m0 0l-4 4m4-4l4 4M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"></path>
           </svg>
-          Importar JSON
+          Importar JSON / .LSS
         </button>
         <button id="exportJsonBtn" type="button" class="btn btn-xs">
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
