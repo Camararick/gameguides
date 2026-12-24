@@ -1,0 +1,299 @@
+{
+  "id": "zelda-totk",
+  "storageKey": "zelda_totk_speedrun_tracker_v1",
+  "title": "Zelda: Tears of the Kingdom",
+  "shortTitle": "Zelda: TotK",
+  "badge": "LiveSplit HUD",
+  "subtitle": "Any% Sem Glitches Maiores • Nomenclatura Oficial PT-BR",
+  "accent": "emerald",
+  "notesPlaceholder": "Ex.: conferir Flores-Bomba, Frutas Respingo e pratos de Dente-de-Sol antes de descer ao Abismo...",
+  "syncIgtLocation": "Cronômetro externo / Offset de Intro Skip (06:39)",
+  "syncIgtPlaceholder": "Ex.: 00:26:15",
+  "presets": [
+    {
+      "id": "ref",
+      "label": "Referência (~1h45)",
+      "minutes": [7, 23, 10, 15, 10, 15, 15, 10]
+    },
+    {
+      "id": "fast",
+      "label": "Com Folga (~1h15)",
+      "minutes": [6, 17, 7, 11, 7, 11, 10, 6]
+    }
+  ],
+  "benchmark": {
+    "title": "Benchmark Ilha Celeste",
+    "segmentIndex": 1,
+    "maxMinutes": 30,
+    "pendingText": "Sair ~23–30 min",
+    "pendingSub": "Pendente (Trecho 2)",
+    "okSub": "Dentro da meta (≤ 30 min)",
+    "lateSub": "Acima de 30 min — acelere na superfície!"
+  },
+  "segments": [
+    {
+      "id": 1,
+      "name": "Prólogo & Câmara do Despertar",
+      "note": "Subsolo do Castelo → Grande Ilha Celestial",
+      "tipId": "intro",
+      "badge": null
+    },
+    {
+      "id": 2,
+      "name": "Grande Ilha Celestial (4 Santuários)",
+      "note": "Ukouh, In-isa, Gutanbac, Nachoyah + Templo do Tempo",
+      "tipId": "gsi",
+      "badge": {
+        "text": "Benchmark: ~23–30 min",
+        "style": "amber"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Forte Miradouro & Planador",
+      "note": "Purah + Torre Panorâmica + Planador",
+      "tipId": "lookout",
+      "badge": null
+    },
+    {
+      "id": 4,
+      "name": "Saque no Castelo de Hyrule",
+      "note": "Armas da Guarda Real, Arcos, Flechas & Escudo Hyliano",
+      "tipId": "castle",
+      "badge": null
+    },
+    {
+      "id": 5,
+      "name": "Preparo & Descida ao Abismo",
+      "note": "Culinária (Ataque/Miasma) → Profundezas do Castelo",
+      "tipId": "descent",
+      "badge": null
+    },
+    {
+      "id": 6,
+      "name": "Exército do Rei Demônio",
+      "note": "4 Ondas: Koboblins, Lagalfos, Gibdos e Moblins",
+      "tipId": "army",
+      "badge": null
+    },
+    {
+      "id": 7,
+      "name": "Boss Rush (Templos & Fantasma)",
+      "note": "Colgera → Gohma → Mucktorok → Gibdo → Construto → Fantasma",
+      "tipId": "boss_rush",
+      "badge": {
+        "text": "Sequência Crítica",
+        "style": "rose"
+      }
+    },
+    {
+      "id": 8,
+      "name": "Rei Demônio Ganondorf & Dragão",
+      "note": "Ganondorf (Fases 1 e 2) → Dragão Demônio (Final)",
+      "tipId": "ganondorf",
+      "badge": {
+        "text": "Batalha Final",
+        "style": "rose"
+      }
+    }
+  ],
+  "tips": [
+    {
+      "id": "intro",
+      "title": "#1 Prólogo & Câmara do Despertar",
+      "items": [
+        "Inicie um Novo Jogo (ou carregue um save de Intro Skip logo após acordar na Câmara do Despertar, iniciando o cronômetro em 06:39).",
+        "No subsolo do Castelo de Hyrule, acompanhe Zelda avançando direto pelos corredores e pule todas as cutscenes possíveis (a cena inicial com o Rei Demônio não pode ser pulada).",
+        "Na Câmara do Despertar, pegue a Espada Mestra danificada, ative o pedestal e pule direto para a água abaixo da ilha ao sair da caverna.",
+        "Se quiser economizar tempo de corrida na superfície depois, pegue um Sapo Apressado ou Cogumelo na descida e siga direto em direção ao Templo do Tempo."
+      ]
+    },
+    {
+      "id": "gsi",
+      "title": "#2 Grande Ilha Celestial (4 Santuários)",
+      "items": [
+        "Ative a porta do Templo do Tempo para destravar a rota dos 4 santuários obrigatórios na Grande Ilha Celestial e garantir cada Luz da Dádiva.",
+        "Santuário de Ukouh (O poder da criatividade — Ultramão): monte pontes/ganchos rápidos com as tábuas e siga para sudoeste até a caverna.",
+        "Santuário de In-isa (O poder da fusão — Fusão): pegue arcos e flechas, funda pedregulhos na espada para quebrar obstáculos e colete Frutas-de-Fogo e Flores-Bomba úteis no fim.",
+        "Suba a área gelada rumo ao Santuário de Gutanbac: colha 3 Pimentas de Fogo no caminho e cozinhe um prato de resistência ao frio (ou carregue um Rubi fundido no escudo).",
+        "Santuário de Gutanbac (O poder da ascensão — Ascensão): atravesse os tetos até o topo e volte para a entrada do Templo do Tempo para obter a Reversão.",
+        "Teleporte-se para a Câmara do Despertar, use Ascensão no teto até chegar ao Santuário de Nachoyah (O poder da reversão — Reversão) e conclua a prova.",
+        "Troque as 4 Luzes da Dádiva no Templo do Tempo (priorize Vigor para voar/atirar mais em câmera lenta ou +1 Coração por segurança) e abra a grande porta rumo a Hyrule. Benchmark: sair em ~23–30 min."
+      ]
+    },
+    {
+      "id": "lookout",
+      "title": "#3 Forte Miradouro & Planador",
+      "items": [
+        "Salte da Grande Ilha Celestial mergulhando direto para o lago próximo ao Forte Miradouro para cancelar o dano de queda.",
+        "Converse com Purah no Forte Miradouro, visite o Castelo de Hyrule apenas o necessário para avançar a cena com o capitão da guarda e retorne para relatar.",
+        "Ative a Torre Panorâmica do Forte Miradouro para registrar a Tabuleta da Purah e receber o Planador.",
+        "Aproveite o lançamento da Torre Panorâmica para planar diretamente até a parte flutuante do Castelo de Hyrule."
+      ]
+    },
+    {
+      "id": "castle",
+      "title": "#4 Saque no Castelo de Hyrule",
+      "items": [
+        "Varra rapidamente o Salão Principal e as alas da Guarda Real para coletar Espadas, Montantes e Alabardas da Guarda Real (alto dano quando próximas de quebrar).",
+        "Pegue múltiplos Arcos da Guarda Real e todas as caixas de Flechas nos corredores e guaritas — o arco em câmera lenta é a principal ferramenta no fim do jogo.",
+        "Desça opcionalmente às docas subterrâneas do Castelo para acender a braseira e garantir o Escudo Hyliano (defesa altíssima para aparar golpes do Rei Demônio e do Fantasma de Ganon).",
+        "Colete Chifres de Koboblin/Moblin/Lagalfos de alto nível ou espolie baús de Diamante/Rubi para fundir nas armas e flechas antes da descida."
+      ]
+    },
+    {
+      "id": "descent",
+      "title": "#5 Preparo & Descida ao Abismo",
+      "items": [
+        "Passe por uma panela (no Forte Miradouro ou no Castelo) e cozinhe pratos de ataque (+3 com 5 Bananas Valentes ou Ferromelo) e pratos anti-miasma (com Dente-de-Sol).",
+        "Garanta estoque mínimo de: Flores-Bomba (explosão em área e Gohma Marmorizado), Frutas Respingo (limpar lama de Mucktorok), Frutas Eletrizantes (Gibdos e Construto) e Sementes de Floraluz.",
+        "Mergulhe no Abismo do Castelo de Hyrule até as Profundezas, usando um Planador ou asa Zonai para evitar quedas fatais e desviar dos inimigos nas cavernas.",
+        "Avance pelas Fundações Esquecidas: derrote ou corra pelos Koboblins e Gibdos (use flecha de fogo ou elétrica se bloquear), quebre as paredes de rocha até a câmara dos murais e salte no fosso rumo ao covil do Rei Demônio."
+      ]
+    },
+    {
+      "id": "army",
+      "title": "#6 Exército do Rei Demônio (4 Ondas)",
+      "items": [
+        "Onda 1 — Koboblins: suba ou use escudo com foguete/ventoinha para entrar em câmera lenta aérea e limpar o grupo com flechas de Flor-Bomba ou Rubi; recolha o Chifre de Koboblin Chefe.",
+        "Onda 2 — Lagalfos: repita o ataque em área no ar e recolha flechas/armas extras caídas no chão.",
+        "Onda 3 — Gibdos: funda Frutas Eletrizantes ou de Fogo nas flechas para derreter a armadura dos Gibdos (terrestres e voadores) e recolha Ossos de Gibdo (ótimo dano de fusão nas fases finais).",
+        "Onda 4 — Moblins: mantenha distância, derrube o grupo com bombas aéreas e economize armas da Guarda Real para o Boss Rush que começa em seguida."
+      ]
+    },
+    {
+      "id": "boss_rush",
+      "title": "#7 Boss Rush (Sem Sábios)",
+      "items": [
+        "Sem completar os templos, você enfrenta em sequência todos os 5 chefes regionais + Fantasma de Ganon logo após o Exército do Rei Demônio.",
+        "1) Colgera: abra o Planador na corrente ascendente e mergulhe direto nos 3 núcleos de gelo nas costas/barriga (ou quebre com flechas).",
+        "2) Gohma Marmorizado: arremesse/dispare Flores-Bomba nas patas de pedra para derrubá-lo e ataque o olho exposto com sua arma mais forte.",
+        "3) Mucktorok: use Frutas Respingo (ou Geleca de Chulchul) nas flechas para limpar a lama, acertar a forma de tubarão e punir enquanto estiver atordoado.",
+        "4) Rainha Gibdo: tire a armadura com Fruta Eletrizante/Fogo e derrube rapidamente com flechas de Osso de Gibdo; destrua os ninhos só se estiverem atrapalhando demais.",
+        "5) Construto Possuído: use armas/flechas de impacto (ou bomba) para empurrá-lo contra as grades elétricas da arena e punir enquanto cai.",
+        "6) Fantasma de Ganon: priorize flechas em câmera lenta e golpes com esquiva perfeita (Flurry Rush) para eliminar os clones e manter o controle da arena antes de seguir ao corredor de Ganondorf."
+      ]
+    },
+    {
+      "id": "ganondorf",
+      "title": "#8 Rei Demônio Ganondorf & Dragão Demônio",
+      "items": [
+        "Coma seu prato de +3 Ataque antes de avançar; mantenha pratos de Dente-de-Sol prontos para restaurar corações perdidos para o Miasma.",
+        "Fase 1 (Rei Demônio Ganondorf): force esquivas perfeitas ou suba no ar com ventoinha/escudo foguete para disparar flechas com Ossos de Gibdo direto na cabeça.",
+        "Fase 2 (Mestre da Pedra Secreta): atenção às contra-esquivas dele (ele também dá Flurry Rush em você — esquive da resposta dele para abrir janela!) e use flechas explosivas para dispersar clones ou derreter a barra de vida no ar.",
+        "Dragão Demônio (Final): caia sobre cada um dos 4 pontos fracos brilhantes nas costas (o resto do corpo dá dano de Miasma) e golpeie até quebrar; se errar, o Dragão da Luz sempre resgata você.",
+        "Após quebrar os 4 pontos, mergulhe na testa do Dragão Demônio e destrua a Pedra Secreta — o cronômetro para no golpe final!"
+      ]
+    }
+  ],
+  "bossesSectionTitle": "Chefes — Ordem Cronológica (7 encontros)",
+  "bosses": [
+    {
+      "name": "1. Colgera (Templo do Vento)",
+      "tag": "Trecho 7 • Boss Rush",
+      "summary": "Voe com o Planador nas correntes de vento e atravesse em mergulho (ou flechas) os 3 pontos fracos de gelo. Evite os espinhos subindo acima dele antes de mergulhar.",
+      "highlight": false
+    },
+    {
+      "name": "2. Gohma Marmorizado (Templo do Fogo)",
+      "tag": "Trecho 7 • Boss Rush",
+      "summary": "Use flechas com Flor-Bomba para estourar duas patas de rocha; quando cair, bata com sua melhor arma no olho. Na Fase 2, quebre as pedras explosivas que cercam você.",
+      "highlight": false
+    },
+    {
+      "name": "3. Mucktorok (Templo da Água)",
+      "tag": "Trecho 7 • Boss Rush",
+      "summary": "Limpe a lama com Frutas Respingo/Geleca de Chulchul (ou um escudo com Hidrante Zonai) e atire no tubarão para derrubar e punir rapidamente antes que ele fuja.",
+      "highlight": false
+    },
+    {
+      "name": "4. Rainha Gibdo (Templo do Trovão)",
+      "tag": "Trecho 7 • Boss Rush",
+      "summary": "Atinga com Fruta Eletrizante ou Fogo para deixá-la vulnerável e atordoar com flechas. Combine com prato de ataque para finalizar em poucos ciclos.",
+      "highlight": false
+    },
+    {
+      "name": "5. Construto Possuído & Fantasma de Ganon",
+      "tag": "Trecho 7 • Boss Rush",
+      "summary": "Empurre o Construto contra as cercas eletrificadas usando flechas com bomba ou ataques pesados. Contra o Fantasma de Ganon, abuse de esquivas perfeitas e flechas em câmera lenta nos clones.",
+      "highlight": false
+    },
+    {
+      "name": "6. Rei Demônio Ganondorf (Fases 1 e 2)",
+      "tag": "Trecho 8 • Final",
+      "summary": "Use pratos de Dente-de-Sol para recuperar corações do Miasma. Na Fase 2, ele reage com contra-esquiva — desvie da resposta para encaixar o contra-ataque. Flechas com Osso de Gibdo em câmera lenta derretem a barra de vida.",
+      "highlight": false
+    },
+    {
+      "name": "7. Dragão Demônio (Batalha Aérea)",
+      "tag": "Trecho 8 • Final",
+      "details": [
+        "Destrua os 4 pontos fracos brilhantes nas costas do Dragão Demônio desviando do Miasma ao redor. O Dragão da Luz sempre aparará suas quedas e levará você de volta para cima.",
+        "Quando o brilho surgir na testa, mergulhe para destruir a Pedra Secreta e concluir o jogo (na sequência final a Espada Mestra é pega sem exigir vigor extra)."
+      ],
+      "highlight": true
+    }
+  ],
+  "rules": {
+    "title": "Regras da Categoria (Sem Glitches Maiores)",
+    "items": [
+      {
+        "label": "Início do tempo:",
+        "text": "Ao selecionar Novo Jogo (ou com offset de 06:39 no Intro Skip ao retomar o controle na Câmara do Despertar)."
+      },
+      {
+        "label": "Fim do tempo:",
+        "text": "No instante do golpe final que destrói a Pedra Secreta na testa do Dragão Demônio."
+      },
+      {
+        "label": "Sem Glitches Maiores:",
+        "text": "Proibido duplicação de itens, clip através de paredes/barreiras (incluindo pular o Boss Rush), Arrow Smuggle Flight ou Zuggle."
+      },
+      {
+        "label": "Versão e idioma:",
+        "text": "Compatível com qualquer versão atual (v1.2.1+ ou Switch 2 Edition) e totalmente em PT-BR oficial; desligue Amiibo se não for usar."
+      }
+    ]
+  },
+  "combos": {
+    "title": "Modificadores Opcionais da Run",
+    "items": [
+      {
+        "id": "noMajorGlitches",
+        "title": "Sem Glitches Maiores",
+        "tag": "(Obrigatório)",
+        "description": "Concluir Exército, Boss Rush completo, Ganondorf e Dragão Demônio sem clips ou duplicações.",
+        "required": true
+      },
+      {
+        "id": "noAmiibo",
+        "title": "Sem Amiibo",
+        "description": "Não escanear nenhum Amiibo para obter itens, armas ou comida extras.",
+        "required": false
+      },
+      {
+        "id": "noDeaths",
+        "title": "Sem Mortes (Deathless)",
+        "description": "Finalizar a run inteira sem usar Game Over / recarregar checkpoint.",
+        "required": false
+      },
+      {
+        "id": "threeHearts",
+        "title": "3 Corações (Apenas Vigor)",
+        "description": "Não pegar Coração no Templo do Tempo; investir a Luz da Dádiva em vigor ou desafio extra.",
+        "required": false
+      }
+    ],
+    "note": "Dica: Como o Boss Rush das Profundezas não tem checkpoint entre os 6 chefes e o Ganondorf, chegar com pratos de Dente-de-Sol e pelo menos 1 prato de ataque faz enorme diferença."
+  },
+  "sources": [
+    {
+      "label": "ZeldaSpeedRuns — TotK Getting Started & Rules",
+      "url": "https://www.zeldaspeedruns.com/totk/general/getting-started"
+    },
+    {
+      "label": "Speedrun.com — Tears of the Kingdom Leaderboards",
+      "url": "https://www.speedrun.com/totk"
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "id": "re-requiem",
+  "storageKey": "re_requiem_speedrun_tracker_v1",
+  "title": "RE Requiem — Speedrun Tracker",
+  "shortTitle": "RE Requiem (9)",
+  "badge": "LiveSplit HUD",
+  "subtitle": "Guia Interativo • Rota Casual sem Munição Infinita",
+  "accent": "rose",
+  "notesPlaceholder": "Ex.: perdi ~2 min no Porão, salvar antes dos painéis da Estação...",
+  "syncIgtLocation": "Menu de Desafios → Trem Bala Sem Freio",
+  "syncIgtPlaceholder": "Ex.: 01:18:45",
+  "presets": [
+    {
+      "id": "ref",
+      "label": "Referência (~3h10)",
+      "minutes": [7, 45, 20, 10, 8, 40, 20, 10, 30]
+    },
+    {
+      "id": "fast",
+      "label": "Com Folga (~2h53)",
+      "minutes": [6, 40, 18, 9, 7, 36, 18, 9, 30]
+    }
+  ],
+  "benchmark": {
+    "title": "Benchmark Estação",
+    "segmentIndex": 4,
+    "maxMinutes": 80,
+    "pendingText": "Sair ~1h15–1h20",
+    "pendingSub": "Pendente (Trecho 5)",
+    "okSub": "Dentro da folga (~1h15–1h20)",
+    "lateSub": "Acima de 1h20 — atenção!"
+  },
+  "segments": [
+    {
+      "id": 1,
+      "name": "Wrenwood",
+      "note": "Grace ~5m → Leon ~2m",
+      "tipId": "wrenwood",
+      "badge": null
+    },
+    {
+      "id": 2,
+      "name": "Centro de Cuidados",
+      "note": "Grace → Leon → Grace → Leon (Sótão)",
+      "tipId": "care_center",
+      "badge": null
+    },
+    {
+      "id": 3,
+      "name": "Porão do Centro de Cuidados",
+      "note": "Grace • 3 Plugues + Emily",
+      "tipId": "basement",
+      "badge": null
+    },
+    {
+      "id": 4,
+      "name": "Pátio do Centro de Cuidados",
+      "note": "Grace (Lab) → Leon (Capela)",
+      "tipId": "courtyard",
+      "badge": null
+    },
+    {
+      "id": 5,
+      "name": "Estação de Tratamento de Água",
+      "note": "Grace • 3 Unidades + Teto",
+      "tipId": "water",
+      "badge": {
+        "text": "Benchmark: ~1h15–1h20",
+        "style": "amber"
+      }
+    },
+    {
+      "id": 6,
+      "name": "Leste de Raccoon City",
+      "note": "Leon • 3 Peças do Detonador + Moto",
+      "tipId": "east_rc",
+      "badge": null
+    },
+    {
+      "id": 7,
+      "name": "Centro de Raccoon City",
+      "note": "Leon • R.P.D. + Tyrant T-501",
+      "tipId": "center_rc",
+      "badge": null
+    },
+    {
+      "id": 8,
+      "name": "Orfanato",
+      "note": "Flashback → Blackthorn + Planta 43",
+      "tipId": "orphanage",
+      "badge": null
+    },
+    {
+      "id": 9,
+      "name": "ARK (escolher Liberar Elpis)",
+      "note": "Leon → Grace → Leon (Final)",
+      "tipId": "ark",
+      "badge": {
+        "text": "Decisão Crítica",
+        "style": "rose"
+      }
+    }
+  ],
+  "tips": [
+    {
+      "id": "wrenwood",
+      "title": "#1 Wrenwood (Grace → Leon)",
+      "items": [
+        "[Grace] Hotel Wrenwood: beco → entrada de funcionários → cozinha → bar; inspecione o banheiro, volte ao bar, pegue a Foto na coluna e vire-a para obter a Chave Antiga.",
+        "[Grace] Abra a porta após o bar → saguão → 2º andar (Sala de Jogos): pegue o Alicate de Corte na mesa de sinuca, corte o arame e entre no Quarto 204 (inspecione as fotos na cama).",
+        "[Grace — Flashback] Siga Alyssa pelo saguão (veja ela esconder a pasta atrás do quadro) até a cena no bar.",
+        "[Grace] No presente, volte ao saguão, afaste o carrinho de bagagem e abra o quadro/pasta (Diário de Alyssa e disquete). Escape do policial infectado pegando a Chave da Saída de Emergência e corra ao 2º andar para sair pela porta de emergência.",
+        "[Leon] Ruas de Wrenwood: avance eliminando os infectados no engavetamento do cruzamento (pistola, Requiem e parry com machado) até seguir rumo ao Centro de Cuidados."
+      ]
+    },
+    {
+      "id": "care_center",
+      "title": "#2 Centro de Cuidados (Grace → Leon → Grace → Leon)",
+      "items": [
+        "[Grace — Chegada] Saia do Quarto 203 → acenda a luz do corredor → pegue a Chave do Querubim na gaveta após a grade → abra o Quarto 201 pelo Isqueiro.",
+        "[Grace — Chegada] Sala de Preparo → Posto de Enfermagem (ao surgir A Garota, corra para a luz do Quarto 204) → puxe o carrinho para pegar a Chave de Fenda na caixa vermelha → volte ao Quarto 201, retire o Fusível e instale na grade.",
+        "[Leon — Chegada] Ala de Reabilitação: enfrente o Médico com Motosserra (apare com o machado), pegue a Motosserra, corte a trava da porta e suba ao Salão Central 2º andar (passa a Requiem para a Grace).",
+        "[Grace — Quartzo Lunar (Ala Oeste)] Sala da Guarda → Sala de Medicação (encontra Emily; pegue Lanterna e Cartão da Ala Oeste) → Cozinha (passe furtivo pelo Chef) → Sala de Jantar (pistola B934) → 2º andar → Escritório do Presidente: pegue a Caixa do Unicórnio (abra atrás pela Joia Vermelha) e o Lápis nos fundos → código Lua → Sol → Estrela → Lua → Quartzo Lunar (coloque no Salão Central).",
+        "[Grace — Quartzo Solar (Ala Leste)] Use a Joia Vermelha na porta do Unicórnio (1º andar Oeste) → Sala de Estar (Cartão da Ala Leste no braço decepado) → Ala Leste 2º andar → pegue Pulseira Nv. 1 fora do Escritório do Pesquisador Líder (spawna o Chunk; desvie dele) → Sala de Conferências (Corrosivo) → derreta o cadeado no Escritório do Pesquisador Líder → código Estrela → Sol → Lua → Sol → Quartzo Solar (coloque no Salão Central).",
+        "[Grace — Órgãos & Pulseiras Nv. 2/3] Porta Nv. 1 perto da Cozinha → Sala do Zelador (Chave Inglesa) → Garagem → Caixa de Transporte de Órgãos (Auto → Hand, slider no meio, chaves 5 e 2 ↓, Hand → Auto) → Pulmões Artificiais → use Chave Inglesa no Freezer (Ala Oeste) → Coração Artificial → insira ambos no cadáver da Sala de Exames (Ala Leste), derrote o paciente → Pulseira Nv. 2.",
+        "[Grace — Sequestro] Abra a Ala de Isolamento (Nv. 2) → Escritório do Gerente de Segurança: dobre a página (braille Estrela → Estrela → Lua → Sol) + pegue Pulseira Nv. 3 → solte Emily na Sala de Medicação e leve-a ao Escritório de Segurança; defenda enquanto ela abre o cofre até A Garota levar Emily e o Quartzo Estelar pelo poço.",
+        "[Leon — Sótão] Solte-se → Chefe Chunk (pegue a espingarda MSBG 500 no chão, atordoe com 3 tiros e atraia contra os painéis/vigas de madeira para liberar a escada) → desça ao Escritório do Presidente → 3º andar (Escritório do Victor) → alavanca atrás do quadro, sobreviva à onda e suba ao telhado."
+      ]
+    },
+    {
+      "id": "basement",
+      "title": "#3 Porão do Centro de Cuidados (Grace)",
+      "items": [
+        "[Grace] Desça ao Porão → Sala de Segurança → Fornalha → Celas (encontra Emily) → retire o Plugue de Conexão 1 do distribuidor das Celas.",
+        "[Grace] Coloque o Plugue na Fornalha → entre na Inspeção → pegue o Plugue de Conexão 2 perto da empilhadeira e volte pela grade.",
+        "[Grace] Use o Plugue no distribuidor perto do elevador inicial para desligar a Sala da Caldeira, empurre o caixote e pegue a Chave de Boca Quadrada na caixa de ferramentas.",
+        "[Grace] Fornalha → Tanque de Coleta → abra o painel com a Chave de Boca Quadrada, insira 2 Plugues, passe pela turbina desligada → Processamento → pegue a Chave da Empilhadeira.",
+        "[Grace] Coloque 1 Plugue na porta da Inspeção (a luz afasta A Garota) e mova a empilhadeira com a chave → atravesse a esteira, puxe a alavanca para inverter o sentido, gire a válvula no Processamento superior, sobreviva ao triturador e suba a escada pelo Plugue de Conexão 3.",
+        "[Grace] Drene o Tanque de Coleta pela alavanca, recolha os Plugues restantes, insira os 3 Plugues nas Celas, pegue Emily e corra ao elevador (atire no rosto da A Garota no teto e force a porta) — sobe com o Quartzo Estelar."
+      ]
+    },
+    {
+      "id": "courtyard",
+      "title": "#4 Pátio e Capela (Grace → Leon)",
+      "items": [
+        "[Grace] Encaixe o Quartzo Estelar na porta do Salão Central → saia ao Pátio → vá ao Heliponto falar com o piloto Harry (coloca Emily no helicóptero).",
+        "[Grace] Entre na Suíte VIP → gire o rótulo da garrafa de vinho (Chateau Dimitrescu) até alinhar → pegue o Modelo de Dupla Hélice e encaixe no console central (desce ao laboratório subterrâneo).",
+        "[Grace] Lab. de Coleta e Testes → suba ao Lab. Privado → pegue a Chave do Helicóptero e ative o monitor de segurança.",
+        "[Grace] Autodestruição: use os tanques de gás roxo nos inimigos que despertam, atravesse o laboratório em colapso, suba a escada inundada de sangue pela esquerda e corra ao helicóptero (cai na Capela).",
+        "[Leon — Capela] Pegue o rifle Classic 70, suba nos telhados e dê cobertura à Grace na porta da Capela (estoure o cilindro vermelho para eliminar o Chef na hora).",
+        "[Leon — Capela] Desça aos destroços e entre na Capela → Chefe Blister Borne (estoure pústulas, use os cilindros vermelhos do 2º andar e térreo e elimine os Blister Heads com espingarda/parry)."
+      ]
+    },
+    {
+      "id": "water",
+      "title": "#5 Estação de Tratamento de Água (Grace)",
+      "items": [
+        "[Grace] Leve Emily até a Área de Armazenamento, tranque-a em segurança e tente acionar os Controles do Teto (abre só uma fresta).",
+        "[Grace] Desça à Sedimentação para religar as 3 unidades de energia evitando A Garota: 1) Área de Armazenamento (Norte — atordoe no holofote e gire a manivela).",
+        "[Grace] 2) Tratamento Químico (Leste — atordoe A Garota ao cair e segure a manivela até acender a luz).",
+        "[Grace] 3) Sala de Controle (Oeste — pegue a Alavanca Giratória na Sala de Arquivos ao norte, sobreviva à emboscada, instale e gire).",
+        "[Grace] Suba no elevador, acione o holofote final no rosto da A Garota e ative os Controles do Teto (luz solar a queima; finalize com 1 tiro da Requiem). Volte à Emily → Leon chega e recebe a Requiem de volta. Benchmark: sair em ~1h15–1h20."
+      ]
+    },
+    {
+      "id": "east_rc",
+      "title": "#6 Leste de Raccoon City (Leon)",
+      "items": [
+        "[Leon] Hotel Applegate → Prédio NF → Chefe Titan Spinner (Aranha Gigante — atraia aos cilindros vermelhos no 2º andar, atire no abdômen e finalize com machado) → cai na Estação Ridgewood → saia ao Acampamento Central e ligue o gerador amarelo.",
+        "[Leon — Peça 1: Distribuidor] Armazém de Logística: atire nos ganchos amarelos do guindaste para baixar os paletes, pegue a Chave dos Apartamentos Cedarbrook e abra a caixa amarela no telhado pelo Distribuidor.",
+        "[Leon — 2 Baterias + Kit de Reparo] Estacionamento Subterrâneo (Cedarbrook): pegue a Bateria 1 na sala alagada a noroeste → entre no Esgoto, pegue o Volante da Válvula, enfrente o minichefe Blister Borne (cilindros vermelhos), gire a válvula até o fim e pegue a Bateria 2 → abra o portão e pegue a Chave dos Contêineres da BSAA nos agentes mortos → abaixe a ponte de aço e abra o Contêiner 1 no acampamento (Moto + Kit de Reparo).",
+        "[Leon — Gasolina] Passe pelos andaimes ao Posto Stagla: pegue o Galão de Gasolina atrás do posto, vença o duelo dos zumbis de motosserra (apare com o machado), encha o galão e abasteça o gerador da saída.",
+        "[Leon — Peça 2: Receptor de Sinais] Apartamentos Cedarbrook: pegue a Manivela Enferrujada no pátio interno para abrir o portão do telhado → elimine o operador do morteiro sul, use o morteiro contra o morteiro norte e pegue o Receptor de Sinais na caixa amarela (conserte com o Kit de Reparo).",
+        "[Leon — Peça 3: Relé + Fuga de Moto] No acampamento, abasteça o gerador do telhado e use a tirolesa até a Willis Tower → passe pelo elevador inclinado e piso de vidro ao Prédio Grimstone → pegue o Relé → gire as 2 Válvulas do Guindaste, sobreviva ao elevador e volte pelo esgoto. Instale o Detonador no portão e vença a fuga de moto contra Victor Gideon e lobos Garmr."
+      ]
+    },
+    {
+      "id": "center_rc",
+      "title": "#7 Centro de Raccoon City — R.P.D. (Leon)",
+      "items": [
+        "[Leon] Passe pelo caminhão-tanque e entre no Saguão Principal da R.P.D. → Escritório Oeste → Sala de Operações → suba a escada ao 2º andar → Biblioteca → pegue o Macaco Hidráulico.",
+        "[Leon] Desça ao 1º andar do Saguão Principal e use o Macaco Hidráulico nas portas de enrolar da Ala Leste → entre na Ala Leste (cena com Zeno e Grace → dispara o Flashback do Orfanato, listado no Trecho #8).",
+        "[Leon — Fuga da R.P.D.] Após o flashback, fuja do Mr. X (Sala de Imprensa → escadas → Sala de Espera com a cauda do helicóptero → Coleção Privada → Saguão Central) e saia pelas escadas dos fundos à direita da estátua do leão.",
+        "[Leon — Chefe: Tyrant T-501 (Mr. X)] Na rua após a Loja do Kendo: apare as investidas e golpes de garra com o machado, desvie dos carros arremessados, atordoe 2x e finalize no coração."
+      ]
+    },
+    {
+      "id": "orphanage",
+      "title": "#8 Orfanato e Acesso à ARK (Flashback → Leon)",
+      "items": [
+        "[Flashback — Menina (inicia na Ala Leste da R.P.D.)] Saia do quarto, veja o médico ser morto, corra de volta e esconda-se sob a cama até as crianças saírem → passe agachada pela sala de brinquedos → desça ao Saguão e esconda-se sob a mesa embaixo da escada até uma criança destrancar a porta.",
+        "[Flashback] Sala do Diretor: acenda o abajur, puxe a gaveta de baixo para subir e pegar a Chave do Alçapão (esconda-se no canto atrás da luz se vierem) → abra o alçapão e desça à Capela Subterrânea.",
+        "[Flashback] Capela Subterrânea: puxe a alavanca perto do púlpito → sala dos caixões: puxe o caixão de baixo para pular a grade, pegue o Atiçador de Fogo, volte ao púlpito, puxe a escada do teto e acione o controle de slides no laboratório.",
+        "[Leon — Pós-Tyrant T-501] Corte pela quadra de basquete até o Orfanato, caia pelo buraco no chão até a ravina → Estação Blackthorn (atire na boca da planta na ponte do metrô) → faça rapel e atravesse os túneis de vinhas.",
+        "[Leon — Chefe: Planta 43] Atire na boca aberta desviando das vinhas e, assim que o contêiner com cilindros explosivos se abrir atrás dela, estoure-o para encerrar rápido e entrar na ARK."
+      ]
+    },
+    {
+      "id": "ark",
+      "title": "#9 ARK — Liberar Elpis (Leon → Grace → Leon)",
+      "items": [
+        "[Leon — Entrada da ARK] Docas → Sala de Funcionários → Sala dos Servidores (terminal para localizar Grace) → elimine os Guardas de Elite (incl. escudo balístico) → corredor principal → Chefe Comandante da Umbrella (duelo de parry com machado; cuidado com fintas, granada de luz e névoa → equipe o Mortal Edge). Chegue à Pandora e caia nas profundezas.",
+        "[Grace — ARK Inferior] Despejo → Leon impulsiona Grace ao duto → Sala de Controle de Descartes → Câmara de Esterilização (furtivo nos Lickers, evite vidro) → Repositório 02: abra o atalho à esquerda e pegue a Chave de Desativação (Controle de Descartes).",
+        "[Grace — Orbe Animus] Insira a Chave de Desativação no Controle de Descartes (move o guindaste para Leon) e pegue a Chave Magnética → abra o Lobby → volte ao Repositório 02, abra a Sala Limpa com a Chave Magnética, pegue o Orbe Animus (3 zumbis surgem) e encaixe no Lobby.",
+        "[Grace — Orbe Noblesse] Siga a oeste após o Controle de Monitor → Repositório 05 (furtivo nos Lickers) → Sala de Operações (Orbe Noblesse) → saia pela janela alta na passarela, desvie de 2 Lickers na Antecâmara, encaixe o 2º Orbe e acesse o terminal da Sala de Arquivos.",
+        "[Leon — ARK Inferior] Saia do Despejo → B4 → Repositório 11 (precisa de Chave) → Repositório 12 (4 Lickers → 1º botão vermelho → Sala do Gerador → 2º botão vermelho → Sala de Gerenciamento de Sistemas → Chave de Desativação do Repositório 11) → volte ao Repositório 11 (~6 Lickers + onda de zumbis) e suba no elevador.",
+        "[Grace → Leon — Escolha Final & Chefe] Breve troca para Grace (Estudo de Spencer → elevador até Leon) → no console, escolha OBRIGATORIAMENTE Liberar Elpis (opção Esperança). Chefe Final — Victor Gideon: Fase 1 (apare tentáculos/chutes com Mortal Edge, desvie da linha azul elétrica e puna); Fase 2 (forma Nemesis: estoure pústulas na cabeça/ombros, depois as da base ao cair, repita, vença o QTE + machado e finalize com tiro da Requiem na cabeça)."
+      ]
+    }
+  ],
+  "bossesSectionTitle": "Chefes — Ordem Cronológica (9 encontros)",
+  "bosses": [
+    {
+      "name": "1. Chunk (Sótão)",
+      "tag": "Trecho 2 • Leon",
+      "summary": "Pegue a espingarda MSBG 500 no chão; atordoe com 3 disparos, atraia-o contra os painéis/vigas de madeira para abrir passagens e finalize com o machado. (Na Ala Leste com a Grace, apenas desvie dele.)",
+      "highlight": false
+    },
+    {
+      "name": "2. A Garota (Perseguidor)",
+      "tag": "Trechos 2, 3 e 5 • Grace",
+      "summary": "Vulnerável à luz forte. No Porão, use plugues de luz e atire no rosto com a Requiem no elevador; na Estação de Tratamento, use os holofotes e finalize com a Requiem após a luz solar queimá-la.",
+      "highlight": false
+    },
+    {
+      "name": "3. Blister Borne (Capela)",
+      "tag": "Trecho 4 • Leon",
+      "summary": "Estoure as pústulas e use os cilindros explosivos vermelhos (térreo e 2º andar); apare ou derrube os Blister Heads extras com a espingarda. (Na cobertura de sniper antes, estoure o cilindro vermelho para eliminar o Chef na hora.)",
+      "highlight": false
+    },
+    {
+      "name": "4. Titan Spinner (Aranha Gigante)",
+      "tag": "Trecho 6 • Leon",
+      "summary": "No Prédio NF, atraia para perto dos cilindros vermelhos no 2º andar/beiradas, atire no ponto fraco do abdômen e finalize com o machado.",
+      "highlight": false
+    },
+    {
+      "name": "5. Victor Gideon & Lobos Garmr (Moto)",
+      "tag": "Trecho 6 • Leon",
+      "summary": "Na rodovia, atire nos lobos Garmr perseguidores, interrompa os foguetes de Gideon, estoure os cilindros vermelhos nas barricadas e vença a disputa de moto no penhasco.",
+      "highlight": false
+    },
+    {
+      "name": "6. Tyrant T-501 (Mr. X)",
+      "tag": "Trecho 7 • Leon",
+      "summary": "Após a Loja do Kendo: apare com o machado as investidas e golpes de garra, desvie dos carros arremessados, atordoe 2x e acerte o coração exposto com o machado/armas pesadas.",
+      "highlight": false
+    },
+    {
+      "name": "7. Planta 43",
+      "tag": "Trecho 8 • Leon",
+      "summary": "Atire na boca aberta desviando das vinhas e, assim que o contêiner com cilindros explosivos se abrir atrás dela, estoure-o para encerrar o combate rápido.",
+      "highlight": false
+    },
+    {
+      "name": "8. Comandante da Umbrella",
+      "tag": "Trecho 9 • Leon",
+      "summary": "Duelo de parry com machado na entrada da ARK — atenção às fintas, granada de luz e avanço na névoa. Ao vencer, equipe o machado Mortal Edge.",
+      "highlight": false
+    },
+    {
+      "name": "9. Victor Gideon (Chefe Final)",
+      "tag": "Trecho 9 • Final",
+      "details": [
+        "Fase 1: apare tentáculos e chutes com o Mortal Edge; nos saltos elétricos, desvie da linha azul no chão e da explosão azul ao aterrissar, punindo com Requiem/rifle.",
+        "Fase 2 (forma Nemesis): estoure as pústulas gigantes na cabeça e nos ombros, depois as agrupadas na base quando ele cair (espingarda/granadas), repita, vença o QTE + machado e finalize com um tiro da Requiem na cabeça."
+      ],
+      "highlight": true
+    }
+  ],
+  "rules": {
+    "title": "Regras do Cronômetro & Saves",
+    "items": [
+      {
+        "label": "Onde checar o tempo:",
+        "text": "Menu de Desafios (Bônus → Desafios) → desafio Trem Bala Sem Freio."
+      },
+      {
+        "label": "Pausa e mortes:",
+        "text": "Pausar o jogo para o relógio. Morrer e continuar volta ao tempo do último ponto de controle."
+      },
+      {
+        "label": "Evitar acúmulo ruim:",
+        "text": "Em tentativas ruins, saia para o menu principal e carregue o salvamento de lá."
+      },
+      {
+        "label": "Foco total:",
+        "text": "Pule arquivos/colecionáveis e salas que tenham apenas recursos extras."
+      }
+    ]
+  },
+  "combos": {
+    "title": "Combos Opcionais de Desafios",
+    "items": [
+      {
+        "id": "speedDemon",
+        "title": "Trem Bala Sem Freio",
+        "tag": "(Obrigatório)",
+        "description": "Concluir a história principal liberando a Elpis em até 4 horas.",
+        "required": true
+      },
+      {
+        "id": "noHeal",
+        "title": "Detox Raiz",
+        "description": "Sem usar ervas curativas ou injetores vitais.",
+        "required": false
+      },
+      {
+        "id": "minimalist",
+        "title": "Minimalista",
+        "description": "Sem a Grace usar o Coletor de Sangue / criação de itens.",
+        "required": false
+      }
+    ],
+    "note": "Dica: Combinar estes desafios no Casual quando você já conhece os caminhos rende um bom pacote de PC (Pontos de Conclusão) para munição infinita."
+  },
+  "sources": [
+    {
+      "label": "r/residentevil — Resident Evil Requiem (9) Speedrun Guide",
+      "url": "https://www.reddit.com/r/residentevil/comments/1rk8rpd/resident_evil_requiem_9_speedrun_guide_spoilers/"
+    },
+    {
+      "label": "IGN — Resident Evil Requiem Walkthrough",
+      "url": "https://www.ign.com/wikis/resident-evil-requiem/Walkthrough"
+    }
+  ]
+}

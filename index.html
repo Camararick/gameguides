@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Speedrun Tracker multi-jogo estilo LiveSplit HUD com rotas em português, cronômetro, soma manual, metas editáveis, PB local e suporte a importação/exportação JSON." />
+  <title>Speedrun Tracker — Multi-Jogo</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310b981' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 3v3m0 12v3M3 12h3m12 0h3'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%2310b981'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body data-accent="emerald">
+  <div class="app-container">
+
+    <!-- MULTI-GAME SWITCHER BAR -->
+    <nav class="game-switcher-bar" aria-label="Seleção de jogo e arquivos JSON">
+      <div class="game-switcher-left">
+        <label for="gameSelect" class="switcher-label">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="12" rx="3"></rect>
+            <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"></path>
+          </svg>
+          Jogo
+        </label>
+        <select id="gameSelect" class="game-select" aria-label="Selecionar jogo">
+          <option value="">Carregando catálogo...</option>
+        </select>
+        <span id="customGameBadge" class="custom-game-badge hidden">Custom</span>
+      </div>
+
+      <div class="game-switcher-actions">
+        <input id="importJsonInput" type="file" accept=".json,application/json" hidden />
+        <button id="importJsonBtn" type="button" class="btn btn-xs">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 16V4m0 0l-4 4m4-4l4 4M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"></path>
+          </svg>
+          Importar JSON
+        </button>
+        <button id="exportJsonBtn" type="button" class="btn btn-xs">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4v12m0 0l-4-4m4 4l4-4M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"></path>
+          </svg>
+          Exportar JSON
+        </button>
+        <button id="removeCustomGameBtn" type="button" class="btn btn-xs btn-danger-hover hidden">
+          Remover Custom
+        </button>
+      </div>
+    </nav>
+
+    <!-- LOAD ERROR BANNER (e.g. opened via file://) -->
+    <div id="loadErrorBanner" class="error-banner hidden" role="alert"></div>
+
+    <!-- HEADER & CONTROLS -->
+    <header class="hud-card app-header">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 3v3m0 12v3M3 12h3m12 0h3"></path>
+            <circle cx="12" cy="12" r="2" fill="currentColor"></circle>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">
+            <span id="gameTitle">Speedrun Tracker</span>
+            <span id="gameBadge" class="badge-hud">LiveSplit HUD</span>
+          </h1>
+          <p id="gameSubtitle" class="brand-subtitle">Carregando rota...</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="segmented-control" role="tablist" aria-label="Modo de uso">
+          <button id="modeTimerBtn" type="button" role="tab" aria-selected="true" class="seg-btn is-active">
+            Cronômetro (LiveSplit)
+          </button>
+          <button id="modeManualBtn" type="button" role="tab" aria-selected="false" class="seg-btn">
+            Soma Manual (Trechos)
+          </button>
+        </div>
+
+        <div id="presetGroup" class="segmented-control" role="group" aria-label="Preset de meta">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </header>
+
+    <!-- TIMER & SUMMARY DASHBOARD -->
+    <section class="hud-card dashboard-card" aria-label="Painel do cronômetro">
+      <div class="dashboard-top">
+        <!-- Giant Timer Display -->
+        <div class="timer-block">
+          <div class="timer-meta-row">
+            <span id="timerStatusBadge" class="status-badge">
+              <span class="status-dot"></span>
+              Pronto
+            </span>
+            <label class="sound-toggle">
+              <input id="soundToggle" type="checkbox" checked />
+              Som de Split
+            </label>
+          </div>
+
+          <div id="mainTimerDisplay" class="main-timer">
+            00:00:00<span class="tenths">.0</span>
+          </div>
+
+          <div class="timer-sub-row">
+            <div class="timer-sub-muted">
+              Trecho: <span id="currentSplitTimer" class="timer-sub-value">00:00.0</span>
+              <span id="currentSplitName" class="timer-sub-split-name"></span>
+            </div>
+            <div class="timer-sub-muted">
+              Delta: <span id="liveDeltaDisplay" class="delta-neutral">--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div id="summaryGrid" class="summary-grid">
+          <div class="summary-card">
+            <div class="summary-label">Pace / Previsão Final</div>
+            <div id="paceDisplay" class="summary-value">--:--:--</div>
+            <div id="targetTotalLabel" class="summary-sub summary-sub-mono">Meta total: --:--:--</div>
+          </div>
+
+          <div id="benchmarkCard" class="summary-card summary-card-benchmark">
+            <div class="summary-label">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path>
+              </svg>
+              <span id="benchmarkTitle">Benchmark</span>
+            </div>
+            <div id="benchmarkStatus" class="summary-value summary-value-sm is-amber">--</div>
+            <div id="benchmarkSub" class="summary-sub">Pendente</div>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-label">Melhor Tempo (PB)</div>
+            <div id="pbDisplay" class="summary-value is-emerald">--:--:--</div>
+            <div id="pbSub" class="summary-sub">Nenhuma run salva</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <span id="progressLabel">Progresso: 0 / 0 trechos concluídos</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Primary Controls -->
+      <div id="timerControlsRow" class="controls-row">
+        <button id="startPauseBtn" type="button" class="btn btn-primary-ctrl btn-start">
+          <svg id="playIcon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5v14l11-7z"></path>
+          </svg>
+          <span id="startPauseText">Iniciar</span>
+        </button>
+
+        <button id="splitBtn" type="button" class="btn btn-primary-ctrl btn-split">
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14m-6-6l6 6-6 6"></path>
+          </svg>
+          <span>Split / Avançar</span>
+        </button>
+
+        <button id="undoBtn" type="button" class="btn">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 010 11H11"></path>
+          </svg>
+          Desfazer Split
+        </button>
+
+        <button id="syncIgtBtn" type="button" class="btn btn-amber">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5l3 2"></path>
+          </svg>
+          Sincronizar IGT
+        </button>
+
+        <button id="resetRunBtn" type="button" class="btn btn-danger-hover btn-ml-auto">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          Resetar Run
+        </button>
+      </div>
+
+      <!-- Keyboard Shortcuts Legend -->
+      <div class="shortcuts-row">
+        <span>Atalhos:</span>
+        <span><kbd>Espaço</kbd> Iniciar/Pausar</span>
+        <span><kbd>Enter</kbd> Split</span>
+        <span><kbd>Backspace</kbd> Desfazer</span>
+        <span><kbd>R</kbd> Resetar</span>
+        <span id="manualModeHint" class="manual-hint hidden">• Modo Manual ativo: digite MM:SS ou HH:MM:SS nos campos de tempo real de cada trecho.</span>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT GRID -->
+    <main class="main-grid">
+
+      <!-- LEFT: SPLITS TABLE -->
+      <section class="hud-card splits-section" aria-label="Trechos da Run">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Trechos da Run (Splits)</h2>
+            <p class="section-subtitle">Clique em um trecho para destacar suas dicas. Tempos-alvo são editáveis (MM:SS ou HH:MM:SS).</p>
+          </div>
+          <span id="activeSplitIndicator" class="active-split-pill">Ativo: --</span>
+        </div>
+
+        <div class="table-scroll hud-scroll">
+          <table class="splits-table">
+            <thead>
+              <tr>
+                <th class="col-idx">#</th>
+                <th>Trecho / Notas</th>
+                <th class="col-target">Meta</th>
+                <th class="col-cum-target">Meta Acum.</th>
+                <th class="col-real">Tempo Real</th>
+                <th class="col-cum-real">Acum. Real</th>
+                <th class="col-delta">Delta</th>
+              </tr>
+            </thead>
+            <tbody id="splitsTableBody">
+              <!-- Populated by app.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="splits-footer">
+          <div class="splits-tools">
+            <button id="savePbBtn" type="button" class="btn btn-sm btn-emerald-soft">Salvar como PB</button>
+            <button id="copySummaryBtn" type="button" class="btn btn-sm">Copiar Resumo</button>
+            <button id="exportCsvBtn" type="button" class="btn btn-sm">Exportar CSV</button>
+            <button id="clearRunBtn" type="button" class="btn btn-sm btn-danger-hover btn-ml-auto">Zerar Run</button>
+          </div>
+
+          <div>
+            <label for="runNotesInput" class="notes-label">Notas da Run (salvo automaticamente)</label>
+            <textarea id="runNotesInput" rows="2" class="notes-textarea" placeholder="Anote observações para a próxima tentativa..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: TACTICAL SIDEBAR -->
+      <aside class="hud-card sidebar" aria-label="Rota, dicas, chefes e regras">
+        <div class="sidebar-tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-tab="tips" class="side-tab-btn is-active">
+            Rota, Dicas &amp; Chefes
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="rules" class="side-tab-btn">
+            Regras &amp; Combos
+          </button>
+        </div>
+
+        <!-- Tab: Rota, Dicas & Chefes -->
+        <div id="tab-tips" class="side-tab-panel" role="tabpanel">
+          <div class="tips-toolbar">
+            <span id="tipsHeaderLabel" class="tips-header-label">Rota por Trecho</span>
+            <button id="toggleAllTipsBtn" type="button" class="link-btn">Expandir todas</button>
+          </div>
+          <div id="tipsContainer" class="tips-list">
+            <!-- Populated by app.js -->
+          </div>
+
+          <details id="bossesSection" class="bosses-details">
+            <summary class="bosses-summary">
+              <span id="bossesSummaryLabel">Chefes — Ordem Cronológica</span>
+              <span class="bosses-summary-hint">expandir</span>
+            </summary>
+            <div id="bossesContainer" class="bosses-list">
+              <!-- Populated by app.js -->
+            </div>
+          </details>
+        </div>
+
+        <!-- Tab: Regras & Combos -->
+        <div id="tab-rules" class="side-tab-panel hidden" role="tabpanel">
+          <div id="rulesCard" class="info-box">
+            <!-- Populated by app.js -->
+          </div>
+          <div id="combosCard" class="info-box">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="sourcesFooter" class="app-footer">
+      <!-- Populated by app.js -->
+    </footer>
+  </div>
+
+  <!-- MODAL: SYNC IGT -->
+  <div id="syncModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="hud-card modal-card">
+      <h3 id="syncModalTitle" class="modal-title">Sincronizar IGT</h3>
+      <p id="syncIgtHelp" class="modal-body">
+        Informe o tempo exato exibido no jogo no formato <code>HH:MM:SS</code> ou <code>MM:SS</code>.
+      </p>
+      <input id="syncIgtInput" type="text" placeholder="Ex.: 00:26:15" class="modal-input" />
+      <div class="modal-actions">
+        <button id="cancelSyncBtn" type="button" class="btn btn-sm">Cancelar</button>
+        <button id="confirmSyncBtn" type="button" class="btn btn-sm btn-amber-solid">Aplicar Tempo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRMATION -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="hud-card modal-card">
+      <h3 id="confirmModalTitle" class="modal-title">Resetar Run?</h3>
+      <p id="confirmModalBody" class="modal-body">
+        Isso vai zerar o cronômetro e os tempos registrados nesta run. Seu PB e suas metas salvas não serão apagados.
+      </p>
+      <div class="modal-actions">
+        <button id="cancelConfirmBtn" type="button" class="btn btn-sm">Cancelar</button>
+        <button id="acceptConfirmBtn" type="button" class="btn btn-sm btn-danger-solid">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+</body>
+</html>

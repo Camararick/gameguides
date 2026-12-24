@@ -1,0 +1,19 @@
+{
+  "defaultGame": "zelda-totk",
+  "games": [
+    {
+      "id": "zelda-totk",
+      "title": "Zelda: Tears of the Kingdom",
+      "subtitle": "Any% Sem Glitches Maiores • Nomenclatura Oficial PT-BR",
+      "file": "games/zelda-totk.json",
+      "accent": "emerald"
+    },
+    {
+      "id": "re-requiem",
+      "title": "RE Requiem — Speedrun Tracker",
+      "subtitle": "Guia Interativo • Rota Casual sem Munição Infinita",
+      "file": "games/re-requiem.json",
+      "accent": "rose"
+    }
+  ]
+}
